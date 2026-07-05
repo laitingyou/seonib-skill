@@ -57,18 +57,163 @@ git clone https://github.com/seonib/seonib-skill.git
 
 ---
 
-## 第二步：安装到你的 AI Agent
+## 第二步：安装到你的 AI 助手
 
-Seonib Skill 当前支持：
+Seonib Skill 当前支持以下 AI 编程助手：
 
 - ✅ Claude Code
 - ✅ OpenAI Codex
 - ✅ Cursor
 - ✅ GitHub Copilot
 
-将 `skills/seonib` 文件夹复制到 AI Agent 的 Skills 目录即可。
+请选择以下任意一种安装方式。
 
-安装完成后，AI 会自动识别并加载 Seonib Skill，无需额外配置。
+---
+
+### 🚀 方式一：命令行安装（推荐）
+
+这是最简单、最快捷的安装方式。
+
+首先克隆仓库：
+
+```bash
+git clone https://github.com/seonib/seonib-skill.git
+```
+
+进入项目目录：
+
+```bash
+cd seonib-skill
+```
+
+接下来，根据你使用的 AI 助手完成安装。
+
+---
+
+#### Claude Code
+
+将 Seonib Skill 复制到 Claude Code 的 Skills 目录：
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/seonib ~/.claude/skills/
+```
+
+复制完成后，**重新启动 Claude Code**。
+
+启动后，Claude Code 会自动识别并加载 Seonib Skill。
+
+---
+
+#### OpenAI Codex
+
+直接使用 Codex 打开刚刚克隆的 `seonib-skill` 项目即可。
+
+Codex 会自动读取仓库中的 `AGENTS.md` 文件，并加载 Seonib Skill。
+
+无需额外配置。
+
+如果 Codex 已经打开，请重新启动一次。
+
+---
+
+#### Cursor
+
+使用 Cursor 打开 `seonib-skill` 项目。
+
+Cursor 会自动读取项目中的：
+
+```
+.cursor/rules/
+```
+
+重新启动 Cursor 后即可生效。
+
+---
+
+#### GitHub Copilot
+
+使用 Visual Studio Code 打开 `seonib-skill` 项目。
+
+GitHub Copilot 会自动加载：
+
+```
+.github/copilot-instructions.md
+```
+
+如果 VS Code 已经打开，请重新启动一次。
+
+---
+
+### 📁 方式二：手动安装
+
+如果你下载的是 ZIP 压缩包，而不是通过 Git 克隆，可以按照以下步骤安装。
+
+#### 1. 解压下载的 ZIP 文件
+
+解压后，你会看到如下目录结构：
+
+```
+seonib-skill
+└── skills
+    └── seonib
+```
+
+---
+
+#### 2. 复制 Skill
+
+复制整个 **`seonib`** 文件夹。
+
+---
+
+#### 3. 粘贴到 AI 助手的 Skills 目录
+
+例如 Claude Code：
+
+```
+~/.claude/skills/
+```
+
+最终目录结构应如下：
+
+```
+~/.claude/
+└── skills
+    └── seonib
+        ├── SKILL.md
+        └── scripts
+```
+
+---
+
+#### 4. 重启 AI 助手
+
+重新启动 Claude Code、Cursor、Codex 或 GitHub Copilot。
+
+启动后，Seonib Skill 会自动加载。
+
+---
+
+## ✅ 验证是否安装成功
+
+打开你的 AI 助手，并输入：
+
+```text
+Seonib Skill 可以做什么？
+```
+
+或者直接输入：
+
+```text
+请为这个 Shopify 商品生成一篇 SEO 博客。
+
+https://yourstore.com/products/example
+```
+
+如果 AI 能够识别 Seonib Skill，并开始读取商品信息、品牌信息或执行 SEO 内容生成流程，说明安装已经成功。
+
+🎉 现在，你已经可以开始使用 Seonib Skill 自动生成和发布 SEO/AEO 内容了。
 
 ---
 
