@@ -72,11 +72,138 @@ Seonib Skill works with:
 - ✅ Cursor
 - ✅ GitHub Copilot
 
-Copy the `skills/seonib` folder into your AI agent's Skills directory.
+Choose one of the installation methods below.
 
-Your AI will automatically discover the skill.
+---
 
-No additional configuration is required.
+### 🚀 Option 1 — Install via Command Line (Recommended)
+
+The easiest way to install Seonib Skill is using Git.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/seonib/seonib-skill.git
+```
+
+Enter the project directory:
+
+```bash
+cd seonib-skill
+```
+
+The repository already contains everything your AI assistant needs.
+
+Depending on the AI assistant you use:
+
+#### Claude Code
+
+Copy the skill into Claude Code's Skills directory:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/seonib ~/.claude/skills/
+```
+
+Restart Claude Code.
+
+---
+
+#### OpenAI Codex
+
+Open the cloned project directly in Codex.
+
+Codex will automatically load the included `AGENTS.md` file.
+
+No additional setup is required.
+
+---
+
+#### Cursor
+
+Open the cloned project in Cursor.
+
+Cursor will automatically detect the rules inside:
+
+```
+.cursor/rules/
+```
+
+Restart Cursor if it was already running.
+
+---
+
+#### GitHub Copilot
+
+Open the project in Visual Studio Code.
+
+GitHub Copilot automatically loads the instructions from:
+
+```
+.github/copilot-instructions.md
+```
+
+Restart VS Code if necessary.
+
+---
+
+### 📁 Option 2 — Manual Installation
+
+If you downloaded the ZIP package instead of using Git:
+
+1. Extract the downloaded ZIP file.
+
+2. Open the extracted folder.
+
+```
+seonib-skill
+└── skills
+    └── seonib
+```
+
+3. Copy the entire **seonib** folder.
+
+4. Paste it into your AI assistant's Skills directory.
+
+For Claude Code:
+
+```
+~/.claude/skills/
+```
+
+The final folder structure should look like:
+
+```
+~/.claude/
+└── skills
+    └── seonib
+        ├── SKILL.md
+        └── scripts
+```
+
+5. Restart your AI assistant.
+
+Seonib Skill will be detected automatically.
+
+---
+
+### ✅ Verify the Installation
+
+Open your AI assistant and ask:
+
+```
+What can Seonib Skill do?
+```
+
+or
+
+```
+Generate an SEO blog for this Shopify product.
+
+https://yourstore.com/products/example
+```
+
+If your AI understands your request and starts using Seonib Skill, the installation was successful.
 
 ---
 
