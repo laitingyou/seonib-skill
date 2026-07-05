@@ -1,59 +1,283 @@
-# skills/
+# 🚀 Seonib Skill
 
-Agent-agnostic skill pack for **seonib**. One canonical skill, wired so that
-Codex, Claude Code, Cursor, and GitHub Copilot all discover and follow it.
+> Turn **Claude Code**, **OpenAI Codex**, **Cursor**, and **GitHub Copilot** into an AI SEO expert for your ecommerce store.
 
-## Layout
+Seonib Skill connects your AI coding assistant with your **Seonib** workspace, allowing it to understand your products, brand, and publishing platforms before generating content.
 
-```
-skills/
-└── seonib/
-    ├── SKILL.md              # canonical skill: the 4 capabilities, exact request/response
-    └── scripts/
-        └── seo.sh            # curl wrapper any agent can run
-```
+Instead of writing generic articles, your AI can create SEO and AI Search (AEO) content that's tailored to your business—and even publish it automatically.
 
-## The four capabilities
+---
 
-| Capability | Endpoint |
-|---|---|
-| 获取用户集成平台 (list integrations) | `GET /api/v1/integrations` |
-| 生成博客封面 (generate blog cover) | `POST /api/v1/genImageV2` |
-| 获取我的品牌空间 | `GET /api/v1/brandAi` |
-| 发布生成的内容 (publish generated content) | `POST /api/v1/publishContent` |
+## ✨ What You Can Do
 
-See `skills/seonib/SKILL.md` for full request/response contracts, gotchas, and examples.
+With Seonib Skill installed, simply ask your AI:
 
-## Usage
+> Generate an SEO blog for this product.
+
+or
+
+> Write a buying guide for ergonomic office chairs.
+
+or
+
+> Publish an AI Search optimized article for my Shopify store.
+
+That's it.
+
+The AI will automatically:
+
+- 🛍 Read your product information
+- 🎯 Understand your brand voice
+- 🔗 Insert internal & external links
+- 🖼 Generate a featured image
+- ✍️ Write SEO & AEO optimized content
+- 🚀 Publish directly to your connected platform
+
+No prompt engineering.
+
+No manual copy & paste.
+
+---
+
+# 📦 Installation
+
+Installing Seonib Skill only takes a few minutes.
+
+---
+
+## Step 1 — Download Seonib Skill
+
+Clone this repository:
 
 ```bash
-# Get your token: open https://app.seonib.com, log in, → API Token page, copy it.
-# One-time: cached to ~/.config/seonib/token (mode 600). SEO_BASE_URL defaults to https://api.seonib.com.
-bash skills/seonib/scripts/seo.sh login
-
-bash skills/seonib/scripts/seo.sh integrations
-bash skills/seonib/scripts/seo.sh brand-ai
-bash skills/seonib/scripts/seo.sh gen-cover  '{"keyword":"sustainable fashion"}'
-bash skills/seonib/scripts/seo.sh publish-content '{"integrationStr":"wordpress","blog":{"title":"...","content":"# ..."}}'
+git clone https://github.com/seonib/seonib-skill.git
 ```
 
-## Multi-agent wiring
+Or download the latest ZIP from GitHub Releases.
 
-The canonical content lives once in `skills/seonib/SKILL.md`. Each AI agent is pointed at it
-through its native discovery file:
+---
 
-| Agent | Discovery file | Notes |
-|---|---|---|
-| OpenAI Codex | `AGENTS.md` (repo root) | Codex reads `AGENTS.md` automatically. |
-| Claude Code | `AGENTS.md` (repo root) | Claude Code honors `AGENTS.md` as project memory. |
-| Cursor | `.cursor/rules/seonib.mdc` | Auto-suggested when the request matches its description. |
-| GitHub Copilot | `.github/copilot-instructions.md` | Loaded as custom instructions for Copilot Chat. |
+## Step 2 — Install into Your AI Agent
 
-Each pointer file is intentionally short — it summarizes the four capabilities inline and
-instructs the agent to read `skills/seonib/SKILL.md` for exact request/response details before
-calling the API. This keeps a **single source of truth**.
+Seonib Skill works with:
 
-### Adding more agents
+- ✅ Claude Code
+- ✅ OpenAI Codex
+- ✅ Cursor
+- ✅ GitHub Copilot
 
-Drop a pointer file in whatever location the new agent reads (e.g. `CLAUDE.md`, `.windsurfrules`,
-`.aiderule`), with the same pattern: list the 4 capabilities and point at `skills/seonib/SKILL.md`.
+Copy the `skills/seonib` folder into your AI agent's Skills directory.
+
+Your AI will automatically discover the skill.
+
+No additional configuration is required.
+
+---
+
+## Step 3 — Connect Your Seonib Account
+
+Log in to your Seonib account:
+
+👉 https://app.seonib.com
+
+Open **API Token** and copy your personal token.
+
+Then run:
+
+```bash
+bash skills/seonib/scripts/seo.sh login
+```
+
+Paste your token when prompted.
+
+You're ready to go.
+
+---
+
+# 🎉 You're Done!
+
+Now open Claude Code, Codex, Cursor, or GitHub Copilot and start asking naturally.
+
+For example:
+
+---
+
+## Generate an SEO Blog
+
+```
+Generate an SEO blog for this Shopify product.
+
+https://yourstore.com/products/leather-wallet
+```
+
+---
+
+## Generate a Product Review
+
+```
+Write a review article for
+
+https://yourstore.com/products/espresso-machine
+```
+
+---
+
+## Generate a Buying Guide
+
+```
+Write a buying guide about standing desks.
+```
+
+---
+
+## Generate a Comparison Article
+
+```
+Compare Dyson V15 and Shark Detect Pro.
+
+Include pros, cons and buying advice.
+```
+
+---
+
+## Publish Directly
+
+```
+Generate an SEO article for this product and publish it to WordPress.
+```
+
+The AI will automatically publish the article to your connected platform.
+
+---
+
+# 🤖 What Makes Seonib Different?
+
+Traditional AI only writes.
+
+Seonib understands your business first.
+
+| Traditional AI | Seonib Skill |
+|----------------|--------------|
+| Writes generic articles | Generates SEO & AEO content |
+| Doesn't know your products | Reads your product information |
+| Doesn't know your brand | Uses your brand context |
+| No internal links | Automatically inserts internal links |
+| No external links | Uses your configured resources |
+| No featured image | Generates blog cover automatically |
+| Manual publishing | One-click publishing |
+
+---
+
+# ⚡ How It Works
+
+Every time you ask your AI to create content, Seonib automatically performs the following workflow:
+
+```
+Your Request
+        │
+        ▼
+Understand Your Brand
+        │
+        ▼
+Read Product Information
+        │
+        ▼
+Generate SEO / AEO Content
+        │
+        ▼
+Generate Blog Cover
+        │
+        ▼
+Publish to Your Website
+```
+
+Everything happens automatically behind the scenes.
+
+---
+
+# 🌍 Supported Platforms
+
+You can publish directly to platforms connected with your Seonib workspace.
+
+Examples include:
+
+- Shopify
+- WordPress
+- WooCommerce
+- Custom CMS
+- More coming soon
+
+---
+
+# 💡 Typical Use Cases
+
+Seonib Skill is perfect for:
+
+- Shopify store owners
+- WooCommerce stores
+- Ecommerce marketers
+- SEO agencies
+- Content marketers
+- AI Search (AEO) optimization
+- Affiliate websites
+- Product review websites
+
+---
+
+# ❤️ Why Ecommerce Merchants Love It
+
+Instead of spending hours writing prompts and editing articles, simply tell your AI what you want.
+
+Example:
+
+```
+Generate an SEO article for all products in my Summer Collection.
+```
+
+or
+
+```
+Write ten AI Search optimized blogs for my coffee store.
+```
+
+or
+
+```
+Publish a weekly buying guide for gaming keyboards.
+```
+
+Your AI does the work.
+
+---
+
+# 🔐 Secure
+
+Your API Token is stored locally on your computer.
+
+Seonib Skill only accesses your own Seonib workspace and never shares your data with other users.
+
+---
+
+# 📚 Learn More
+
+Website
+
+[https://seonib.com](https://seonib.com/)
+
+Dashboard
+
+[https://app.seonib.com](https://app.seonib.com/)
+
+Documentation
+
+[https://seonib.com/](https://seonib.com/help)
+
+---
+
+# ⭐ Support the Project
+
+If Seonib Skill saves you time, please consider giving this repository a ⭐ on GitHub.
+
+It helps more ecommerce merchants discover AI-powered SEO.
+
+Happy ranking! 🚀
