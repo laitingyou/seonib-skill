@@ -1,5 +1,11 @@
 # 🚀 Seonib Skill
 
+<p align="center">
+
+English | <a href="./README-ZH_CN.md">简体中文</a>
+
+</p>
+
 > Turn **Claude Code**, **OpenAI Codex**, **Cursor**, and **GitHub Copilot** into an AI SEO expert for your ecommerce store.
 
 Seonib Skill connects your AI coding assistant with your **Seonib** workspace, allowing it to understand your products, brand, and publishing platforms before generating content.
